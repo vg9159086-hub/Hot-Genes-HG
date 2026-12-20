@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09080d">
+<title>HOT GENES — Official Website</title>
+<style>
+:root{--silver:#e6e0ed;--purple:#cdb7e8;--line:#bdb4cb;--panel:rgba(9,8,13,.94)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#08070b url("assets/bg_texture.png") center top/520px repeat;color:#f5f1fa;font-family:Arial,Helvetica,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("assets/bg_stars.png") center top/600px repeat;opacity:.25}
+.site{width:min(1240px,calc(100% - 20px));margin:14px auto;border:1px solid #aaa2b5;background:rgba(4,4,7,.94);box-shadow:0 0 28px #000}
+.browser-title{padding:7px 12px;background:linear-gradient(#f1edf5,#aaa4b1);color:#17141c;font-weight:bold;font-size:12px}
+header{min-height:175px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.78)),url("assets/banner_top.png") center/cover no-repeat;border-bottom:1px solid var(--line)}
+.logo-wrap{max-width:72%}
+.logo{display:block;width:min(620px,100%);max-height:125px;object-fit:contain;object-position:left center}
+.subtitle{margin:5px 0 0 8px;font-size:11px;letter-spacing:.18em;text-shadow:0 1px 5px #000}
+.welcome{text-align:right;max-width:220px;font-size:13px;line-height:1.6;text-shadow:0 1px 5px #000}
+.welcome strong{color:var(--purple)}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:11px;background:linear-gradient(#1c1921,#070609);border-bottom:1px solid var(--line)}
+nav a{display:block;flex:1 1 auto;min-width:95px}
+nav img{display:block;width:100%;height:auto;max-height:58px;object-fit:fill;filter:drop-shadow(0 2px 3px #000);transition:.18s}
+nav a:hover img{filter:brightness(1.3) drop-shadow(0 0 7px #d8c1f5);transform:translateY(-2px)}
+main{padding:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+.main-banner{position:relative;min-height:330px;border:1px solid var(--line);overflow:hidden;background:#15121a}
+.main-banner>img{width:100%;height:100%;min-height:330px;display:block;object-fit:cover}
+.banner-shine{position:absolute;inset:0;pointer-events:none;background:url("assets/star.png") left 15px top 15px/80px auto no-repeat, url("assets/spark.png") right 20px top 18px/75px auto no-repeat;opacity:.8}
+.caption{position:absolute;bottom:0;left:0;right:0;padding:30px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88));text-shadow:0 1px 6px #000}
+.caption small{letter-spacing:.2em;color:#e0d1f4}.caption h1{font-size:clamp(25px,4vw,42px);letter-spacing:.12em;margin:5px 0 0}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{padding:14px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(35,30,43,.96),var(--panel) 60%);box-shadow:inset 0 1px #ffffff22,0 3px 8px #000}
+.panel h2,.section-title{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 11px;padding-bottom:8px;border-bottom:1px solid #dcd3e766}
+.panel p{font-size:12px;line-height:1.65;color:#d9d3e1;margin:0}
+.updates{list-style:none;padding:0;margin:0}.updates li{display:grid;grid-template-columns:44px 1fr;gap:8px;margin:10px 0;font-size:12px;line-height:1.45}.updates time{color:var(--purple);font-weight:bold}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.player{display:grid;grid-template-columns:94px 1fr;gap:13px;align-items:center}
+.cover{width:94px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.track{font-size:13px;font-weight:bold;margin-bottom:10px}
+.controls{display:flex;gap:8px}.controls button{width:34px;height:30px;border:1px solid #bdb3ca;border-radius:5px;background:linear-gradient(#554b63,#100e14);color:white;cursor:pointer}
+.controls button:hover{background:#8f78aa}
+.track-status{font-size:10px;color:#bcb3c9;margin-top:8px}
+.album-img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.quick{display:flex;gap:12px;flex-wrap:wrap}.quick a{color:#e6d7f7;font-size:12px;text-decoration:none;border-bottom:1px dotted #c8b3e5}
+.members,.gallery,.credits{margin-top:16px;padding:15px;border:1px solid #c7bdd455;background:rgba(7,6,10,.88)}
+.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.member{margin:0;text-align:center}.member img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line)}.member figcaption{padding:7px;font-size:11px;letter-spacing:.1em;color:#dfd1f1}
+.asset-icons{display:flex;gap:15px;align-items:center;margin-top:12px}.asset-icons img{width:30px;height:30px;object-fit:contain}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #aaa}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:13px 16px;background:linear-gradient(#e8e3ed,#aaa4b1);color:#201c25;font-size:11px;font-weight:bold}
+@media(max-width:800px){.hero,.lower{grid-template-columns:1fr}.main-banner,.main-banner>img{min-height:260px}}
+@media(max-width:520px){.site{width:calc(100% - 8px);margin:4px auto}header{display:block;padding:16px}.logo-wrap{max-width:100%}.logo{max-height:90px}.welcome{text-align:left;margin-top:12px}main{padding:8px}nav{gap:5px;padding:7px}nav a{flex:1 1 calc(33.333% - 5px);min-width:0}nav img{max-height:none}.main-banner,.main-banner>img{min-height:220px}.member-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="site">
+  <div class="browser-title">▣ HOT GENES — Official Website</div>
+  <header id="home">
+    <div class="logo-wrap">
+      <img class="logo" src="assets/logo.png" alt="HOT GENES logo">
+      <p class="subtitle">GIRL GROUP · HOT GENES · OFFICIAL WEBSITE</p>
+    </div>
+    <div class="welcome"><strong>★ Welcome to HOT GENES! ★</strong><br>Four members, one story, countless memories. ♡</div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#home"><img src="assets/btn_home.png" alt="Home"></a>
+    <a href="#members"><img src="assets/btn_members.png" alt="HG Members"></a>
+    <a href="#album"><img src="assets/btn_album.png" alt="Álbum"></a>
+    <a href="#mv"><img src="assets/btn_mv.png" alt="M/V"></a>
+    <a href="#gallery"><img src="assets/btn_gallery.png" alt="Gallery"></a>
+    <a href="#project"><img src="assets/btn_project.png" alt="Project"></a>
+    <a href="#now-playing"><img src="assets/btn_nowplaying.png" alt="Now Playing"></a>
+    <a href="#credits"><img src="assets/btn_credits.png" alt="Credits"></a>
+    <a href="#links"><img src="assets/btn_links.png" alt="Links"></a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="main-banner">
+        <img src="assets/main_banner.jpg" alt="Foto principal do Hot Genes">
+        <div class="banner-shine"></div>
+        <div class="caption"><small>WELCOME TO OUR OFFICIAL WEBSITE</small><h1>HOT GENES</h1></div>
+      </div>
+      <aside class="side">
+        <section class="panel">
+          <h2><img src="assets/icon_star.png" alt="" style="width:17px;vertical-align:middle"> HOT GENES</h2>
+          <p>Welcome to the official HOT GENES website! Get to know the members, explore our music videos, projects and memories. Let's make more memories together ♡</p>
+          <div class="asset-icons">
+            <img src="assets/icon_heart.png" alt="Heart">
+            <img src="assets/icon_butterfly.png" alt="Butterfly">
+            <img src="assets/icon_crown.png" alt="Crown">
+          </div>
+        </section>
+        <section class="panel">
+          <h2>★ Latest updates</h2>
+          <ul class="updates">
+            <li><time>12.12</time><span>HOT GENES website update.</span></li>
+            <li><time>11.30</time><span>New memories and projects.</span></li>
+            <li><time>08.30</time><span>Debut video: “Chat”.</span></li>
+          </ul>
+        </section>
+        <section class="panel" id="links">
+          <h2>★ Quick links</h2>
+          <div class="quick">
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+            <a href="#" target="_blank" rel="noopener">Instagram</a>
+            <a href="#" target="_blank" rel="noopener">TikTok</a>
+            <a href="#" target="_blank" rel="noopener">Fandom</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="lower">
+      <section class="panel" id="now-playing">
+        <h2>♫ Now playing</h2>
+        <div class="player">
+          <img class="cover" src="assets/album_banner.png" alt="Chat One#1 cover">
+          <div>
+            <div class="track">Chat — HOT GENES</div>
+            <div class="controls"><button id="play" type="button" aria-label="Play or pause">▶</button><button id="stop" type="button" aria-label="Stop">■</button></div>
+            <div class="track-status" id="status">HOT GENES · NOW PLAYING</div>
+            <audio id="audio" src="assets/chat.mp3" preload="none"></audio>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="album">
+        <h2>★ Featured album</h2>
+        <img class="album-img" src="assets/album_banner.png" alt="HOT GENES — Chat One#1">
+      </section>
+    </section>
+
+    <section class="members" id="members">
+      <h2 class="section-title">★ HG Members</h2>
+      <div class="member-grid">
+        <figure class="member"><img src="assets/member1.jpg" alt="Member 1"><figcaption>MEMBER 01</figcaption></figure>
+        <figure class="member"><img src="assets/member2.jpg" alt="Member 2"><figcaption>MEMBER 02</figcaption></figure>
+        <figure class="member"><img src="assets/member3.jpg" alt="Member 3"><figcaption>MEMBER 03</figcaption></figure>
+        <figure class="member"><img src="assets/member4.jpg" alt="Member 4"><figcaption>MEMBER 04</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <h2 class="section-title">★ Gallery</h2>
+      <div class="gallery-grid">
+        <img src="assets/main_banner.jpg" alt="Hot Genes gallery image">
+        <img src="assets/member1.jpg" alt="Member photo">
+        <img src="assets/member2.jpg" alt="Member photo">
+      </div>
+    </section>
+    <section class="gallery" id="mv">
+      <h2 class="section-title">♫ Music videos</h2>
+      <p class="track-status">HOT GENES — CHAT · XXL · BREAK IT · BEHIND THE SCENES</p>
+    </section>
+    <section class="gallery" id="project">
+      <h2 class="section-title">☆ Projects</h2>
+      <p class="track-status">PHOTBOOK · SPECIAL CONTENT · HOT GENES PROJECT</p>
+    </section>
+    <section class="credits" id="credits">
+      <h2 class="section-title">★ Credits</h2>
+      <p class="track-status">HOT GENES OFFICIAL WEBSITE · MADE WITH ♡ BY HOT GENES</p>
+    </section>
+  </main>
+  <footer><span>HOT GENES. All rights reserved.</span><span>Made with ♡ by HOT GENES</span></footer>
+</div>
+<script>
+const audio=document.getElementById('audio'),play=document.getElementById('play'),stop=document.getElementById('stop'),status=document.getElementById('status');
+play.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();play.textContent='Ⅱ';status.textContent='NOW PLAYING: CHAT — HOT GENES'}catch{status.textContent='Add assets/chat.mp3 to enable playback.'}}else{audio.pause();play.textContent='▶';status.textContent='PAUSED'}});
+stop.addEventListener('click',()=>{audio.pause();audio.currentTime=0;play.textContent='▶';status.textContent='STOPPED'});
+audio.addEventListener('ended',()=>{play.textContent='▶';status.textContent='TRACK ENDED'});
+</script>
+</body>
+</html>
